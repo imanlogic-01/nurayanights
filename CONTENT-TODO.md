@@ -1,38 +1,40 @@
 # CONTENT TODO
 
-Production launch remains blocked on the following verified content or integrations:
+Replace all unresolved values before production launch.
 
-- {{LEAD_WEBHOOK_URL}}
 - {{PHONE}}
+- {{WHATSAPP_NUMBER}}
 - {{EMAIL}}
-- {{REVIEW_SCORE}}
-- {{REVIEW_COUNT}}
-- {{PROPERTIES_MANAGED}}
-- {{PAYMENT_DATE}}
-- {{SAVING_7_NIGHTS}}
-- {{SAVING_28_NIGHTS}}
-- {{SAVING_90_NIGHTS}}
-- {{HOTEL_COMPARISON_LINE}}
-- {{REAL_TESTIMONIAL_1}}
-- {{FOUNDER_PHOTO_AND_BIO_1}}
-- {{FOUNDER_PHOTO_AND_BIO_2}}
-- {{LEASE_TERM_LENGTH}}
+- {{FOUNDER_NAME}}
+- {{FOUNDER_BIO}}
+- {{LEASE_TERM}}
 - {{NOTICE_PERIOD}}
-- {{END_OF_TERM_PROCESS}}
+- {{PAYMENT_DATE}}
+- {{GHL_WEBHOOK_URL}}
+- {{GA4_ID}}
+- {{REAL_REVIEWS}}
+- {{PROPERTY_DESCRIPTION_008A98}}
+- {{PROPERTY_DESCRIPTION_85F74E}}
+- {{PROPERTY_DESCRIPTION_A0B56A}}
+- {{PROPERTY_DESCRIPTION_ECEB99}}
+- Verified property photography for all four listings
+- Verified amenities for all properties
+- Verified minimum-stay and monthly-rate data
+- Verified ADR and occupancy data in data/rates.json
+- {{LANDLORD_ASSESSMENT_PROCESS}}
+- {{LANDLORD_TIMELINE}}
 - {{GUARANTEED_RENT_DETAILS}}
 - {{FULL_MANAGEMENT_DETAILS}}
 - {{LISTING_MARKETING_DETAILS}}
-- {{LANDLORD_COMPLIANCE_DETAIL}}
-- {{DIRECT_BILLING_TERMS}}
-- {{PLACEMENT_CONTACT_PROCESS}}
-- {{PRIVACY_POLICY}}
-- {{COOKIE_POLICY}}
-- {{GUEST_TERMS}}
-- {{LANDLORD_TERMS}}
-- Verified ADR, occupancy and tier commercial data in /data/rates.json
-- Full live gallery sync, currently representative real Uplisting images are bundled for each property
-- Verify Uplisting booking search query parameter names before routing homepage date search directly to StayDirect
-- Verify remaining Whitechapel house-rule policy text from the live source
-- Verify nearest station and walk time where tokenised
-- Confirm canonical hostname and add server 301 rule for the alternate hostname
-- Add consent-managed GA4 script and Cookie UI after measurement ID is supplied
+- {{LANDLORD_COMPLIANCE_COPY}}
+- {{LEGAL_LAST_UPDATED}}
+- {{PRIVACY_POLICY_CONTENT}}
+- {{COOKIE_POLICY_CONTENT}}
+- {{GUEST_TERMS_CONTENT}}
+- {{LANDLORD_TERMS_CONTENT}}
+- Supporting-page content tokens
+
+## Uplisting checks
+- Confirm 008a98 and a0b56a are distinct units.
+- Correct any placeholder phone/email inside the Uplisting portal.
+- Verify listing names, amenities and direct-booking descriptions.

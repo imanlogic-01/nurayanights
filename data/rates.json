@@ -1,24 +1,5 @@
 {
-  "areas": {
-    "finsbury-park": {
-      "1": {
-        "adr": 0,
-        "occupancy": 0
-      }
-    },
-    "kings-cross": {
-      "1": {
-        "adr": 0,
-        "occupancy": 0
-      }
-    },
-    "whitechapel": {
-      "3": {
-        "adr": 0,
-        "occupancy": 0
-      }
-    }
-  },
+  "areas": {},
   "tiers": {
     "guaranteed_rent": {
       "ownerShare": 0

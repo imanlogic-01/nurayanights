@@ -1,23 +1,10 @@
 
-const LEAD_WEBHOOK_URL = '{{LEAD_WEBHOOK_URL}}';
-const qs=(s,c=document)=>c.querySelector(s), qsa=(s,c=document)=>[...c.querySelectorAll(s)];
-const getUTM=()=>{const u=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(u.get(k))sessionStorage.setItem(k,u.get(k))});return Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>[k,sessionStorage.getItem(k)||'']))};
-getUTM();
-addEventListener('scroll',()=>qs('.header')?.classList.toggle('scrolled',scrollY>24));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});qsa('.fade').forEach(x=>io.observe(x));
-qsa('a[href*="bookeddirectly.host"]').forEach(a=>a.addEventListener('click',()=>{try{const u=new URL(a.href);const utm=getUTM();Object.entries(utm).forEach(([k,v])=>{if(v)u.searchParams.set(k,v)});a.href=u.toString();window.dataLayer=window.dataLayer||[];dataLayer.push({event:'booking_handoff',property_id:a.dataset.propertyId||''})}catch(e){}}));
-qsa('a[href^="https://wa.me"]').forEach(a=>a.addEventListener('click',()=>{window.dataLayer=window.dataLayer||[];dataLayer.push({event:'whatsapp_click'})}));
-qsa('a[href^="tel:"]').forEach(a=>a.addEventListener('click',()=>{window.dataLayer=window.dataLayer||[];dataLayer.push({event:'phone_click'})}));
-qsa('form[data-lead-form]').forEach(form=>{
-  const started=Date.now(); form.addEventListener('submit',async e=>{
-    e.preventDefault(); const data=Object.fromEntries(new FormData(form).entries());
-    if(data.website) return;
-    if(Date.now()-started<2500){form.querySelector('.form-msg').textContent='Please review the form and try again.';return}
-    data.source_page=location.pathname; Object.assign(data,getUTM());
-    if(LEAD_WEBHOOK_URL.startsWith('{{')){form.querySelector('.form-msg').textContent='Form endpoint needs connecting. Your details have not been sent.';return}
-    try{const r=await fetch(LEAD_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();location.href=data.audience==='landlord'?'/thank-you-landlord.html':'/thank-you-guest.html'}catch(err){form.querySelector('.form-msg').textContent='We could not send this form. Please use WhatsApp or call us.'}
-  })
+document.addEventListener('DOMContentLoaded',()=>{
+ const menu=document.querySelector('.menu-btn'), mob=document.querySelector('.mobile-nav'); if(menu&&mob) menu.addEventListener('click',()=>{mob.classList.toggle('open');menu.setAttribute('aria-expanded',mob.classList.contains('open'))});
+ document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{const wrap=b.closest('[data-tabs]');wrap.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));wrap.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');wrap.querySelector('#'+b.dataset.tab).classList.add('active')}));
+ document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{q.closest('.faq-item').classList.toggle('open')}));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+ const bar=document.querySelector('.mobile-bar');document.addEventListener('focusin',e=>{if(bar&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))bar.style.display='none'});document.addEventListener('focusout',()=>{if(bar&&innerWidth<768)bar.style.display='flex'});
+ document.querySelectorAll('form[data-lead]').forEach(form=>{form.dataset.started=Date.now();form.addEventListener('submit',async e=>{e.preventDefault();const msg=form.querySelector('.form-msg');const webhook=window.NURAYA_CONFIG?.LEAD_WEBHOOK_URL||'';if(!webhook||webhook.includes('{{')){if(msg)msg.textContent='Lead webhook is not configured yet. Add {{GHL_WEBHOOK_URL}} in assets/js/config.js.';return}if(Date.now()-Number(form.dataset.started)<2500){if(msg)msg.textContent='Please check the form and try again.';return}const fd=new FormData(form);if(fd.get('website'))return;let data=Object.fromEntries(fd.entries());data.source_page=location.pathname;['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>data[k]=sessionStorage.getItem(k)||'');try{const btn=form.querySelector('[type=submit]');if(btn)btn.disabled=true;const r=await fetch(webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw new Error();location.href=data.audience==='landlord'?'thank-you-landlord.html':'thank-you-guest.html'}catch(err){if(msg)msg.textContent='Your enquiry was not sent. Please contact Nuraya Nights directly.';const btn=form.querySelector('[type=submit]');if(btn)btn.disabled=false}})});
+ const q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(q.get(k))sessionStorage.setItem(k,q.get(k))});
 });
-qsa('[data-property-search]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const p=new URLSearchParams(new FormData(form));location.href='/properties.html?'+p.toString();}));
-document.addEventListener('focusin',()=>{if(matchMedia('(max-width:767px)').matches && ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))qs('.mobile-bar')?.style.setProperty('display','none')});
-document.addEventListener('focusout',()=>{if(matchMedia('(max-width:767px)').matches)qs('.mobile-bar')?.style.removeProperty('display')});
