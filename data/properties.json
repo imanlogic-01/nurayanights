@@ -1,0 +1,213 @@
+[
+  {
+    "id": "008a98",
+    "slug": "cozy-studio-finsbury-park",
+    "sourceName": "Nuraya Nights",
+    "displayName": "Cozy Studio in Vibrant Finsbury Park",
+    "propertyType": "Studio",
+    "region": "Greater London",
+    "guests": 3,
+    "beds": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "priceFrom": 76,
+    "currency": "GBP",
+    "description": "Cozy studio in vibrant Finsbury Park, suited to couples, professionals and football fans. Walk to Finsbury Park and Crouch Hill stations for fast access to Central London. The private second-floor studio includes a kitchenette, double bed and private shower room.",
+    "checkIn": "After 3pm",
+    "checkOut": "Before 11am",
+    "policies": {
+      "children": "Children allowed",
+      "smoking": "No smoking allowed",
+      "pets": "Pets allowed with approval",
+      "parties": "No parties or events"
+    },
+    "images": [
+      "/assets/img/properties/008a98/1-1600.webp"
+    ],
+    "sourceImages": [
+      "https://djts5lg061pqs.cloudfront.net/e7158e27-c6ac-4d3b-a843-a041c2f2946b.jpg"
+    ],
+    "bookingUrl": "https://nurayanights.bookeddirectly.host/property/008a98",
+    "syncedAt": "2026-08-19",
+    "pricesSyncedAt": "2026-08-19",
+    "area": "Finsbury Park",
+    "postcodeDistrict": "N4",
+    "lat": 51.5668,
+    "lng": -0.1039,
+    "locationIsApproximate": true,
+    "nearestStation": "Finsbury Park",
+    "walkToStation": "{{WALK_TO_STATION_008A98}}",
+    "amenities": [
+      "Kitchenette",
+      "Private shower room",
+      "TV"
+    ],
+    "monthlyFrom": 0,
+    "minNights": 0,
+    "suitableFor": [
+      "corporate",
+      "relocations"
+    ],
+    "stepFreeAccess": false
+  },
+  {
+    "id": "85f74e",
+    "slug": "kings-cross-balcony-apartment",
+    "sourceName": "Pretty Home in King’s Cross St. Pancras - Balcony!",
+    "displayName": "King’s Cross Balcony Apartment",
+    "propertyType": "Apartment",
+    "region": "Greater London",
+    "guests": 5,
+    "beds": 4,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "priceFrom": 135,
+    "currency": "GBP",
+    "description": "A bright one-bedroom flat in King’s Cross St Pancras, around nine minutes on foot from King’s Cross station. The home includes a full kitchen, washing machine, dishwasher, workspace and balcony. It suits professionals, couples, families and longer assignments in Central London.",
+    "checkIn": "After 3pm",
+    "checkOut": "Before 11am",
+    "policies": {
+      "children": "Children allowed",
+      "smoking": "No smoking allowed",
+      "pets": "No pets allowed",
+      "parties": "No parties or events"
+    },
+    "images": [
+      "/assets/img/properties/85f74e/1-1600.webp"
+    ],
+    "sourceImages": [
+      "https://djts5lg061pqs.cloudfront.net/dc781de5-3a35-4919-82ca-54fcbea2dfb7.jpg"
+    ],
+    "bookingUrl": "https://nurayanights.bookeddirectly.host/property/85f74e",
+    "syncedAt": "2026-08-19",
+    "pricesSyncedAt": "2026-08-19",
+    "area": "King’s Cross",
+    "postcodeDistrict": "N1C",
+    "lat": 51.5327,
+    "lng": -0.1267,
+    "locationIsApproximate": true,
+    "nearestStation": "King’s Cross St Pancras",
+    "walkToStation": "9 min walk",
+    "amenities": [
+      "Fast Wi-Fi",
+      "Workspace",
+      "Full kitchen",
+      "Washing machine",
+      "Dishwasher",
+      "Balcony",
+      "Smart TV"
+    ],
+    "monthlyFrom": 0,
+    "minNights": 0,
+    "suitableFor": [
+      "contractors",
+      "relocations",
+      "corporate"
+    ],
+    "stepFreeAccess": false
+  },
+  {
+    "id": "a0b56a",
+    "slug": "finsbury-park-station-studio",
+    "sourceName": "Best Situated Studio - Finsbury Park Station!",
+    "displayName": "Finsbury Park Station Studio",
+    "propertyType": "Apartment",
+    "region": "Greater London",
+    "guests": 3,
+    "beds": 2,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "priceFrom": 74,
+    "currency": "GBP",
+    "description": "A compact studio close to Finsbury Park Station with quick connections to Zone 1. The flat includes a washing machine, fully equipped kitchen, towels, linen, sofa bed, TV and fast Wi-Fi. It sits on the second floor.",
+    "checkIn": "After 3pm",
+    "checkOut": "Before 11am",
+    "policies": {
+      "children": "Children allowed",
+      "smoking": "No smoking allowed",
+      "pets": "No pets allowed",
+      "parties": "No parties or events"
+    },
+    "images": [
+      "/assets/img/properties/a0b56a/1-1600.webp"
+    ],
+    "sourceImages": [
+      "https://djts5lg061pqs.cloudfront.net/6d2fe35d-c6b7-43f6-a497-5292fbdc46aa.jpg"
+    ],
+    "bookingUrl": "https://nurayanights.bookeddirectly.host/property/a0b56a",
+    "syncedAt": "2026-08-19",
+    "pricesSyncedAt": "2026-08-19",
+    "area": "Finsbury Park",
+    "postcodeDistrict": "N4",
+    "lat": 51.5622,
+    "lng": -0.1095,
+    "locationIsApproximate": true,
+    "nearestStation": "Finsbury Park",
+    "walkToStation": "1 min walk",
+    "amenities": [
+      "Fast Wi-Fi",
+      "Fully equipped kitchen",
+      "Washing machine",
+      "TV",
+      "Sofa bed"
+    ],
+    "monthlyFrom": 0,
+    "minNights": 0,
+    "suitableFor": [
+      "contractors",
+      "corporate"
+    ],
+    "stepFreeAccess": false
+  },
+  {
+    "id": "eceb99",
+    "slug": "whitechapel-3br-house-garden",
+    "sourceName": "Stylish 3BR House | Garden, BBQ in Whitechapel",
+    "displayName": "Whitechapel 3BR House with Garden",
+    "propertyType": "House",
+    "region": "Greater London",
+    "guests": 8,
+    "beds": 6,
+    "bedrooms": 3,
+    "bathrooms": 1,
+    "priceFrom": 179,
+    "currency": "GBP",
+    "description": "A three-bedroom house in Whitechapel with room for up to eight guests. Its size makes it suited to project teams, relocations and longer group stays in East London.",
+    "checkIn": "After 3pm",
+    "checkOut": "Before 11am",
+    "policies": {
+      "children": "{{CHILDREN_POLICY_ECEB99}}",
+      "smoking": "{{SMOKING_POLICY_ECEB99}}",
+      "pets": "{{PETS_POLICY_ECEB99}}",
+      "parties": "{{PARTY_POLICY_ECEB99}}"
+    },
+    "images": [
+      "/assets/img/properties/eceb99/1-1600.webp"
+    ],
+    "sourceImages": [
+      "https://djts5lg061pqs.cloudfront.net/bb37ab5f-e1bd-4485-89f8-c61a7a549679.jpg"
+    ],
+    "bookingUrl": "https://nurayanights.bookeddirectly.host/property/eceb99",
+    "syncedAt": "2026-08-19",
+    "pricesSyncedAt": "2026-08-19",
+    "area": "Whitechapel",
+    "postcodeDistrict": "E1",
+    "lat": 51.5218,
+    "lng": -0.0587,
+    "locationIsApproximate": true,
+    "nearestStation": "{{NEAREST_STATION_ECEB99}}",
+    "walkToStation": "{{WALK_TO_STATION_ECEB99}}",
+    "amenities": [
+      "Garden",
+      "BBQ"
+    ],
+    "monthlyFrom": 0,
+    "minNights": 0,
+    "suitableFor": [
+      "contractors",
+      "relocations",
+      "corporate"
+    ],
+    "stepFreeAccess": false
+  }
+]
