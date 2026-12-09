@@ -45,3 +45,13 @@ if(toggleMapBtn&&mapLayout){toggleMapBtn.addEventListener('click',()=>{const sho
   d.addEventListener('click',e=>{if(e.target===d||e.target.classList.contains('lb-in'))d.close();});
   d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1); if(e.key==='ArrowRight')show(i+1);});
 })();
+
+(function(){
+  const slow=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+  document.querySelectorAll('.media-hero').forEach(h=>{
+    const v=h.querySelector('video'),b=h.querySelector('.vid-toggle'); if(!v||!b)return;
+    const set=p=>{b.setAttribute('aria-pressed',p?'true':'false');b.textContent=p?'Play background video':'Pause background video';};
+    if(slow){set(true);} else {v.play().catch(()=>set(true));}
+    b.addEventListener('click',()=>{if(v.paused){v.play();set(false);}else{v.pause();set(true);}});
+  });
+})();

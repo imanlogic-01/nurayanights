@@ -193,3 +193,14 @@ html,body{overflow-x:clip}
 
 /* mobile calendar: 44px day targets */
 @media(max-width:760px){.cal{padding:8px}.cal-g{gap:1px}.cal-d{aspect-ratio:auto;min-height:44px}}
+
+/* looping hero video: lean, muted, paused for reduced motion / data saver */
+.media-hero{position:relative;overflow:hidden;color:#fff;background:#1c241c}
+.media-hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media-hero .hero-shade{background:linear-gradient(90deg,rgba(10,14,10,.72) 0%,rgba(10,14,10,.5) 60%,rgba(10,14,10,.35) 100%)}
+.media-hero>.wrap{position:relative;z-index:2}
+.media-hero h1,.media-hero .lede{color:#fff}
+.media-hero .eyebrow{color:#e6eadb}
+.vid-toggle{margin-top:28px;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(10,14,10,.35);color:#fff;font:inherit;font-size:.9rem;cursor:pointer}
+.vid-toggle:hover{background:rgba(255,255,255,.18)}
+
