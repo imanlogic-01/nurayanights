@@ -1,0 +1,44 @@
+// Vercel serverless function: POST /api/enquiry  (replaces handlers/enquiry.php)
+// Takes the contact / landlord form post and emails it through Resend (https://resend.com).
+// Env vars: RESEND_API_KEY (required), ENQUIRY_TO (default nurayanights@gmail.com),
+//           ENQUIRY_FROM (a sender on a domain verified in Resend, e.g. "Nuraya Nights <no-reply@nurayanights.com>")
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const page = (res, code, msg) => res.status(code).setHeader('Content-Type', 'text/html; charset=utf-8')
+  .send(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:system-ui;max-width:32rem;margin:15vh auto;padding:0 1rem"><p>${msg}</p><p><a href="/contact/">Back to the contact page</a></p>`);
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).send('Method not allowed');
+  const b = req.body && typeof req.body === 'object' ? req.body : {};
+  if (b.company_website) return res.redirect(303, '/thank-you/'); // honeypot: pretend success to bots
+
+  const email = String(b.email || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return page(res, 400, 'Please go back and enter a valid email address.');
+
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return page(res, 503, 'Sorry, the form is not switched on yet. Please email nurayanights@gmail.com directly.');
+
+  const type = String(b.enquiry_type || 'Website Enquiry').replace(/[^A-Za-z0-9 \-]/g, '').slice(0, 60);
+  const rows = Object.entries(b).filter(([k]) => k !== 'company_website').map(([k, v]) => {
+    const label = k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    return [label, String(Array.isArray(v) ? v.join(', ') : v).replace(/<[^>]*>/g, '').trim().slice(0, 4000)];
+  });
+
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.ENQUIRY_FROM || 'Nuraya Nights Website <onboarding@resend.dev>',
+        to: [process.env.ENQUIRY_TO || 'nurayanights@gmail.com'],
+        reply_to: email,
+        subject: 'Nuraya Nights website enquiry: ' + type,
+        text: rows.map(([l, v]) => l + ': ' + v).join('\n'),
+        html: rows.map(([l, v]) => `<p><b>${esc(l)}:</b> ${esc(v).replace(/\n/g, '<br>')}</p>`).join(''),
+      }),
+    });
+    if (!r.ok) return page(res, 502, 'Sorry, your message could not be sent. Please email nurayanights@gmail.com directly.');
+  } catch (e) {
+    return page(res, 502, 'Sorry, your message could not be sent. Please email nurayanights@gmail.com directly.');
+  }
+  return res.redirect(303, '/thank-you/');
+};
