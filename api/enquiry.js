@@ -40,5 +40,21 @@ module.exports = async (req, res) => {
   } catch (e) {
     return page(res, 502, 'Sorry, your message could not be sent. Please email nurayanights@gmail.com directly.');
   }
+  // Confirmation to the visitor. Best effort: the enquiry has already reached Nuraya Nights, so a failure here must not fail the form.
+  try {
+    const rr = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.ENQUIRY_FROM || 'Nuraya Nights Website <onboarding@resend.dev>',
+        to: [email],
+        reply_to: process.env.ENQUIRY_TO || 'nurayanights@gmail.com',
+        subject: 'We have received your enquiry | Nuraya Nights',
+        text: 'Thank you for contacting Nuraya Nights. We have received your enquiry and will be in touch.\n\nWhat you sent us:\n' + rows.map(([l, v]) => l + ': ' + v).join('\n') + '\n\nTo check live dates and book a stay: https://nurayanights.bookeddirectly.host\nNuraya Nights, London',
+        html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1d2a1d"><div style="background:#26402d;color:#fff;padding:20px 24px;border-radius:12px 12px 0 0"><div style="font-size:20px;font-weight:700;letter-spacing:.02em">Nuraya Nights</div><div style="font-size:13px;opacity:.85">London stays</div></div><div style="border:1px solid #dfe5dc;border-top:0;padding:20px 24px;border-radius:0 0 12px 12px;background:#fff"><p style="margin:0 0 14px;font-size:16px"><b>Thank you, we have received your enquiry.</b></p><p style="margin:0 0 18px">We will be in touch. You can reply to this email if you want to add anything.</p><p style="margin:0 0 8px;font-size:12px;color:#5d6b5d;text-transform:uppercase;letter-spacing:.06em">What you sent us</p>` + rows.map(([l, v]) => `<p style="margin:0 0 10px"><span style="color:#5d6b5d">${esc(l)}:</span> ${esc(v).replace(/\n/g, '<br>')}</p>`).join('') + `<p style="margin:20px 0 0"><a href="https://nurayanights.bookeddirectly.host" style="display:inline-block;background:#26402d;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px">Check live dates and book</a></p><p style="margin:20px 0 0;font-size:12px;color:#5d6b5d">Nuraya Nights, London. nurayanights.com</p></div></div>`,
+      }),
+    });
+    if (!rr.ok) console.error('Resend confirmation error', rr.status, await rr.text());
+  } catch (e) { console.error('Resend confirmation exception', e && e.message); }
   return res.redirect(303, '/thank-you/');
 };
