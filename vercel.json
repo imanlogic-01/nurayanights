@@ -1,1 +1,7 @@
-{ "cleanUrls": false, "trailingSlash": true }
+{
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.nurayanights.com" }], "destination": "https://nurayanights.com/$1", "permanent": true }
+  ]
+}
