@@ -36,9 +36,6 @@ module.exports = async (req, res) => {
         html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1d2a1d"><div style="background:#26402d;color:#fff;padding:20px 24px;border-radius:12px 12px 0 0"><div style="font-size:20px;font-weight:700;letter-spacing:.02em">Nuraya Nights</div><div style="font-size:13px;opacity:.85">New website enquiry: ${esc(type)}</div></div><div style="border:1px solid #dfe5dc;border-top:0;padding:20px 24px;border-radius:0 0 12px 12px;background:#fff">` + rows.map(([l, v]) => `<p style="margin:0 0 14px"><span style="display:block;font-size:12px;color:#5d6b5d;text-transform:uppercase;letter-spacing:.06em">${esc(l)}</span>${esc(v).replace(/\n/g, '<br>')}</p>`).join('') + `<p style="margin:20px 0 0;font-size:12px;color:#5d6b5d">Reply to this email to answer the sender directly. Sent from nurayanights.com</p></div></div>`,
       }),
     });
-    if (r.ok) { // TEMP diagnostics: log what Resend does with the message
-      try { const j = await r.clone().json(); await new Promise(z => setTimeout(z, 6000)); const g = await fetch('https://api.resend.com/emails/' + j.id, { headers: { Authorization: 'Bearer ' + key } }); const d = await g.json(); console.error('DIAG resend', j.id, 'from=', d.from, 'to=', JSON.stringify(d.to), 'last_event=', d.last_event); } catch (e) { console.error('DIAG failed', e && e.message); }
-    }
     if (!r.ok) { console.error('Resend error', r.status, await r.text()); return page(res, 502, 'Sorry, your message could not be sent. Please email nurayanights@gmail.com directly.'); }
   } catch (e) {
     return page(res, 502, 'Sorry, your message could not be sent. Please email nurayanights@gmail.com directly.');
